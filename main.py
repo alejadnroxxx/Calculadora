@@ -192,9 +192,9 @@ MDScreenManager:
 
                 MDIconButton:
                     icon: "history"
-                    icon_size: "30sp"
-                    theme_icon_color: "Custom"
-                    icon_color: 0.07, 0.07, 0.07, 1
+                    user_font_size: "30sp"
+                    theme_text_color: "Custom"
+                    text_color: 0.07, 0.07, 0.07, 1
                     size_hint: None, None
                     size: "48dp", "48dp"
                     on_release: app.mostrar_historial()
