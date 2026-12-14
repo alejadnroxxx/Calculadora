@@ -18,7 +18,7 @@ source.include_exts = py,png,jpg,jpeg,kv,atlas
 version = 0.1.0
 
 # Dependencias de Python
-requirements = python3,kivy==2.1.0,kivymd==0.104.2,pillow
+requirements = python3,kivy==2.3.0,kivymd==1.2.0,pillow
 
 # Orientación de pantalla
 orientation = portrait
