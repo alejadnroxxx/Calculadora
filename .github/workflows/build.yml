@@ -10,7 +10,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-22.04
-    timeout-minutes: 60
+    timeout-minutes: 90
 
     steps:
       - name: Checkout repository
@@ -33,22 +33,18 @@ jobs:
 
       - name: Install Buildozer
         run: |
-          pip install --user --upgrade buildozer cython
+          python -m pip install --user --upgrade pip
+          python -m pip install --user buildozer cython
 
-      - name: Check project files
+      - name: Configure Android SDK
         run: |
-          echo "Current directory:"
-          pwd
-          echo "Project files:"
-          ls -la
-          echo "Checking buildozer.spec..."
-          test -f buildozer.spec || exit 1
-          echo "buildozer.spec found successfully"
+          echo "ANDROID_SDK_ROOT=$HOME/.buildozer/android/platform/android-sdk" >> $GITHUB_ENV
+          echo "ANDROID_HOME=$HOME/.buildozer/android/platform/android-sdk" >> $GITHUB_ENV
+          echo "$HOME/.local/bin" >> $GITHUB_PATH
 
       - name: Build APK
         run: |
-          export PATH="$HOME/.local/bin:$PATH"
-          buildozer android debug
+          buildozer -v android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
