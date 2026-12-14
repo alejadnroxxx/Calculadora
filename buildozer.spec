@@ -26,13 +26,10 @@ orientation = portrait
 # Pantalla completa
 fullscreen = 0
 
-# No configurar imágenes PNG inexistentes
-# Se pueden agregar después iconos PNG adecuados.
-
 # Configuración Android
-android.api = 36
+android.api = 33
 android.minapi = 24
-android.ndk = 28c
+android.ndk = 25b
 android.ndk_api = 24
 
 # Arquitecturas compatibles
@@ -48,9 +45,13 @@ android.allow_backup = True
 android.debug_artifact = apk
 
 # Configuración de Python for Android
-p4a.branch = master
+p4a.branch = v2024.01.21
 
-# Configuración de compilación
+
+# --------------------------------------------------
+# CONFIGURACIÓN DE BUILDOZER
+# --------------------------------------------------
+
 [buildozer]
 
 log_level = 2
